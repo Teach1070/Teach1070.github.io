@@ -84,8 +84,17 @@
         <p><a class="link" href="https://esiparcs.spaincentral.cloudapp.azure.com">Voir le site en ligne</a></p>
       </div>
       <div class="panels case__panel">
-        <figure class="shot">
-          <img src="esiparcs.jpg" width="1440" height="900" alt="Page d’accueil du site ESI Parcs : le carrousel, les horaires du jour et les événements" loading="lazy">
+        <figure class="shot slides" data-slides aria-roledescription="carrousel" aria-label="Captures d’écran d’ESI Parcs">
+          <img class="is-active" src="esiparcs.jpg" width="1440" height="900" alt="Page d’accueil d’ESI Parcs : le carrousel, les horaires du jour et les événements">
+          <img src="esiparcs-attractions.jpg" width="1440" height="900" alt="Page Attractions : filtres par taille, âge et santé, et cartes avec temps d’attente" loading="lazy">
+          <img src="esiparcs-events.jpg" width="1440" height="900" alt="Calendrier des événements de décembre 2026" loading="lazy">
+          <img src="esiparcs-restaurants.jpg" width="1440" height="900" alt="Page Restaurants avec temps d’attente et horaires" loading="lazy">
+          <div class="dots" role="group" aria-label="Choisir une capture">
+            <button type="button" aria-label="Accueil" aria-current="true"></button>
+            <button type="button" aria-label="Attractions"></button>
+            <button type="button" aria-label="Événements"></button>
+            <button type="button" aria-label="Restaurants"></button>
+          </div>
         </figure>
         <ul class="feat">
           <li><span>Plan interactif</span><span class="measured">Leaflet</span></li>
@@ -94,20 +103,6 @@
           <li><span>Données</span><span class="measured">Spring Data JPA, SQLite</span></li>
         </ul>
       </div>
-    </div>
-    <div class="container gallery">
-      <figure class="shot">
-        <img src="esiparcs-attractions.jpg" width="1440" height="900" alt="Page Attractions d’ESI Parcs : filtres par taille, âge et santé, et cartes avec temps d’attente" loading="lazy">
-        <figcaption>Attractions, filtrées par profil</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="esiparcs-events.jpg" width="1440" height="900" alt="Calendrier des événements d’ESI Parcs pour décembre 2026" loading="lazy">
-        <figcaption>Calendrier des événements</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="esiparcs-restaurants.jpg" width="1440" height="900" alt="Page Restaurants d’ESI Parcs avec temps d’attente et horaires" loading="lazy">
-        <figcaption>Restauration en temps réel</figcaption>
-      </figure>
     </div>
   </section>
 
@@ -159,5 +154,23 @@
   <p class="signoff">Adem Mejri, Anderlecht, <time datetime="2026-12">décembre 2026</time></p>
 </footer>
 
+<script>
+(() => {
+  const root = document.querySelector('[data-slides]'); if (!root) return;
+  const imgs = [...root.querySelectorAll(':scope > img')], dots = [...root.querySelectorAll('.dots button')];
+  let i = 0, timer = null;
+  document.documentElement.classList.add('js');
+  const show = (n) => { i = (n + imgs.length) % imgs.length;
+    imgs.forEach((im, k) => im.classList.toggle('is-active', k === i));
+    dots.forEach((d, k) => d.toggleAttribute('aria-current', k === i)); };
+  dots.forEach((d, k) => d.addEventListener('click', () => { show(k); restart(); }));
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const stop = () => { clearInterval(timer); timer = null; };
+  const restart = () => { stop(); if (!still.matches) timer = setInterval(() => show(i + 1), 4000); };
+  root.addEventListener('mouseenter', stop); root.addEventListener('mouseleave', restart);
+  root.addEventListener('focusin', stop); root.addEventListener('focusout', restart);
+  restart();
+})();
+</script>
 </body>
 </html>
