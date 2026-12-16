@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 
@@ -28,7 +28,7 @@
 
   <section class="hero container" aria-labelledby="hero-title">
     <div class="hero__col">
-      <h1 id="hero-title">J’écris du code, et je le démonte.</h1>
+      <h1 id="hero-title">Adem Mejri, développeur d’applications.</h1>
       <p class="lead">Dernière année de bachelier à l’ESI, je cherche un stage à Bruxelles.</p>
       <div class="actions">
         <a class="btn btn--primary" href="mailto:63860@etu.he2b.be">Me contacter</a>
@@ -109,8 +109,15 @@
   <section id="mediqr" class="container section" aria-labelledby="mediqr-title">
     <div class="case case--rev">
       <div class="panels case__panel">
-        <figure class="shot shot--app">
-          <img src="mediqr-medecin.png" width="888" height="625" alt="Espace médecin de MediQR : la liste des patients, avec les boutons prescription, journal d’audit et déconnexion" loading="lazy">
+        <figure class="shot shot--app slides" data-slides aria-roledescription="carrousel" aria-label="Captures d’écran de MediQR">
+          <img class="is-active" src="mediqr-pharmacien.png" width="893" height="720" alt="Espace pharmacien de MediQR : une ordonnance scannée par QR code, avec le patient, le médecin et les médicaments">
+          <img src="mediqr-medecin.png" width="888" height="625" alt="Espace médecin de MediQR : la liste des patients, avec les boutons prescription et journal d’audit" loading="lazy">
+          <img src="mediqr-details.png" width="1113" height="785" alt="Détails d’une prescription dans MediQR : patient, médecin, dates et médicaments prescrits" loading="lazy">
+          <div class="dots" role="group" aria-label="Choisir une capture">
+            <button type="button" aria-label="Espace pharmacien" aria-current="true"></button>
+            <button type="button" aria-label="Espace médecin"></button>
+            <button type="button" aria-label="Détails d’une prescription"></button>
+          </div>
         </figure>
         <ul class="feat">
           <li><span>QR unique par prescription</span><span class="measured">ZXing</span></li>
@@ -155,22 +162,21 @@
 </footer>
 
 <script>
-(() => {
-  const root = document.querySelector('[data-slides]'); if (!root) return;
+document.documentElement.classList.add('js');
+document.querySelectorAll('[data-slides]').forEach((root) => {
   const imgs = [...root.querySelectorAll(':scope > img')], dots = [...root.querySelectorAll('.dots button')];
   let i = 0, timer = null;
-  document.documentElement.classList.add('js');
   const show = (n) => { i = (n + imgs.length) % imgs.length;
     imgs.forEach((im, k) => im.classList.toggle('is-active', k === i));
     dots.forEach((d, k) => d.toggleAttribute('aria-current', k === i)); };
-  dots.forEach((d, k) => d.addEventListener('click', () => { show(k); restart(); }));
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const stop = () => { clearInterval(timer); timer = null; };
   const restart = () => { stop(); if (!still.matches) timer = setInterval(() => show(i + 1), 4000); };
+  dots.forEach((d, k) => d.addEventListener('click', () => { show(k); restart(); }));
   root.addEventListener('mouseenter', stop); root.addEventListener('mouseleave', restart);
   root.addEventListener('focusin', stop); root.addEventListener('focusout', restart);
   restart();
-})();
+});
 </script>
 </body>
 </html>
