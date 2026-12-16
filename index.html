@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 
@@ -85,10 +85,12 @@
       </div>
       <div class="panels case__panel">
         <figure class="shot slides" data-slides aria-roledescription="carrousel" aria-label="Captures d’écran d’ESI Parcs">
-          <img class="is-active" src="esiparcs.jpg" width="1440" height="900" alt="Page d’accueil d’ESI Parcs : le carrousel, les horaires du jour et les événements">
-          <img src="esiparcs-attractions.jpg" width="1440" height="900" alt="Page Attractions : filtres par taille, âge et santé, et cartes avec temps d’attente" loading="lazy">
-          <img src="esiparcs-events.jpg" width="1440" height="900" alt="Calendrier des événements de décembre 2026" loading="lazy">
-          <img src="esiparcs-restaurants.jpg" width="1440" height="900" alt="Page Restaurants avec temps d’attente et horaires" loading="lazy">
+          <div class="frame">
+            <img class="is-active" src="esiparcs.jpg" width="1440" height="900" alt="Page d’accueil d’ESI Parcs : le carrousel, les horaires du jour et les événements">
+            <img src="esiparcs-attractions.jpg" width="1440" height="900" alt="Page Attractions : filtres par taille, âge et santé, et cartes avec temps d’attente" loading="lazy">
+            <img src="esiparcs-events.jpg" width="1440" height="900" alt="Calendrier des événements de décembre 2026" loading="lazy">
+            <img src="esiparcs-restaurants.jpg" width="1440" height="900" alt="Page Restaurants avec temps d’attente et horaires" loading="lazy">
+          </div>
           <div class="dots" role="group" aria-label="Choisir une capture">
             <button type="button" aria-label="Accueil" aria-current="true"></button>
             <button type="button" aria-label="Attractions"></button>
@@ -110,9 +112,11 @@
     <div class="case case--rev">
       <div class="panels case__panel">
         <figure class="shot shot--app slides" data-slides aria-roledescription="carrousel" aria-label="Captures d’écran de MediQR">
-          <img class="is-active" src="mediqr-pharmacien.png" width="893" height="720" alt="Espace pharmacien de MediQR : une ordonnance scannée par QR code, avec le patient, le médecin et les médicaments">
-          <img src="mediqr-medecin.png" width="888" height="625" alt="Espace médecin de MediQR : la liste des patients, avec les boutons prescription et journal d’audit" loading="lazy">
-          <img src="mediqr-details.png" width="1113" height="785" alt="Détails d’une prescription dans MediQR : patient, médecin, dates et médicaments prescrits" loading="lazy">
+          <div class="frame">
+            <img class="is-active" src="mediqr-pharmacien.png" width="893" height="670" alt="Espace pharmacien de MediQR : une ordonnance scannée par QR code, avec le patient, le médecin et les médicaments">
+            <img src="mediqr-medecin.png" width="793" height="595" alt="Espace médecin de MediQR : la liste des patients, avec les boutons prescription et journal d’audit" loading="lazy">
+            <img src="mediqr-details.png" width="1009" height="757" alt="Détails d’une prescription dans MediQR : patient, médecin, dates et médicaments prescrits" loading="lazy">
+          </div>
           <div class="dots" role="group" aria-label="Choisir une capture">
             <button type="button" aria-label="Espace pharmacien" aria-current="true"></button>
             <button type="button" aria-label="Espace médecin"></button>
@@ -164,7 +168,7 @@
 <script>
 document.documentElement.classList.add('js');
 document.querySelectorAll('[data-slides]').forEach((root) => {
-  const imgs = [...root.querySelectorAll(':scope > img')], dots = [...root.querySelectorAll('.dots button')];
+  const imgs = [...root.querySelectorAll('.frame > img')], dots = [...root.querySelectorAll('.dots button')];
   let i = 0, timer = null;
   const show = (n) => { i = (n + imgs.length) % imgs.length;
     imgs.forEach((im, k) => im.classList.toggle('is-active', k === i));
