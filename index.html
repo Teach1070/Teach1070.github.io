@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adem Mejri, développeur</title>
+<meta name="description" content="Adem Mejri, étudiant en dernière année de bachelier en informatique à l'ESI (HE2B). Recherche un stage de 15 semaines à Bruxelles, de février à mai 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Navigation principale">
+    <a class="nav__name" href="#top">Adem Mejri</a>
+    <ul class="nav__links">
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#cas">ESI Parcs</a></li>
+      <li><a href="#bas-niveau">Bas niveau</a></li>
+    </ul>
+    <a class="btn btn--primary btn--sm" href="mailto:63860@etu.he2b.be">Me contacter</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero container" aria-labelledby="hero-title">
+    <div class="hero__col">
+      <h1 id="hero-title">J’écris du code, et je le démonte.</h1>
+      <p class="lead">Dernière année de bachelier à l’ESI, je cherche un stage à Bruxelles.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="mailto:63860@etu.he2b.be">Me contacter</a>
+        <a class="btn" href="CV_Adem_Mejri.pdf" download>Télécharger mon CV</a>
+      </div>
+      <dl class="record panels" aria-label="Le stage recherché">
+        <div><dt>Début</dt><dd class="measured">01.02.2027</dd></div>
+        <div><dt>Durée</dt><dd class="measured">15 semaines</dd></div>
+        <div><dt>Lieu</dt><dd>Bruxelles</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="fais-title">
+    <h2 id="fais-title">Ce que je fais</h2>
+    <ul class="does">
+      <li><h3>Web full-stack</h3><p>Vue.js côté client, Spring Boot et API REST côté serveur.</p></li>
+      <li><h3>Applications Java</h3><p>JavaFX, JDBC et une architecture en couches propre.</p></li>
+      <li><h3>Bas niveau</h3><p>C, C++, assembleur x64, UEFI et format PE.</p></li>
+      <li><h3>Sécurité</h3><p>Labs TryHackMe et étude des vulnérabilités web.</p></li>
+    </ul>
+  </section>
+
+  <section id="projets" class="container section" aria-labelledby="projets-title">
+    <h2 id="projets-title">Cinq projets, trois langages principaux.</h2>
+    <div class="index panels" role="table" aria-label="Projets">
+      <div class="index__row index__head" role="row">
+        <span role="columnheader">Projet</span><span role="columnheader">Contexte</span><span role="columnheader">Technologies</span>
+      </div>
+      <a class="index__row" role="row" href="#cas">
+        <span role="cell" class="index__name">ESI Parcs</span><span role="cell">École, équipe de 10, 2 mois</span><span role="cell" class="measured">Vue.js 3, Spring Boot 4, Java 21</span>
+      </a>
+      <a class="index__row" role="row" href="#bas-niveau">
+        <span role="cell" class="index__name">Driver UEFI runtime</span><span role="cell">Personnel</span><span role="cell" class="measured">C, C++, asm x64</span>
+      </a>
+      <a class="index__row" role="row" href="https://github.com/Teach1070">
+        <span role="cell" class="index__name">MediQR</span><span role="cell">École, en équipe</span><span role="cell" class="measured">Java, JavaFX, JDBC, SQLite</span>
+      </a>
+      <a class="index__row" role="row" href="https://github.com/Teach1070">
+        <span role="cell" class="index__name">Bot Vinted</span><span role="cell">Personnel</span><span role="cell" class="measured">Python, HTTP, Discord</span>
+      </a>
+      <a class="index__row" role="row" href="https://github.com/Teach1070">
+        <span role="cell" class="index__name">Bot Discord</span><span role="cell">Personnel</span><span role="cell" class="measured">Python, regex</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="cas" class="band" aria-labelledby="cas-title">
+    <div class="container case">
+      <div class="case__text">
+        <h2 id="cas-title">ESI Parcs, un parc d’attractions en ligne.</h2>
+        <p>Le site complet d’un parc, déployé sur Azure. Les visiteurs achètent leurs entrées et réservent au restaurant ; le personnel gère le parc depuis le même site.</p>
+        <p><a class="link" href="https://esiparcs.spaincentral.cloudapp.azure.com">Voir le site en ligne</a></p>
+      </div>
+      <div class="panels case__panel">
+        <figure class="shot">
+          <img src="esiparcs.jpg" width="1440" height="900" alt="Page d’accueil du site ESI Parcs : le carrousel, les horaires du jour et les événements" loading="lazy">
+        </figure>
+        <ul class="feat">
+          <li><span>Plan interactif</span><span class="measured">Leaflet</span></li>
+          <li><span>File d’attente virtuelle</span><span class="measured">QR, ZXing</span></li>
+          <li><span>État de l’application</span><span class="measured">Pinia, Vue Router</span></li>
+          <li><span>Données</span><span class="measured">Spring Data JPA, SQLite</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="bas-niveau" class="container section" aria-labelledby="bas-title">
+    <div class="split">
+      <div>
+        <h2 id="bas-title">Charger un exécutable sans LoadLibrary.</h2>
+        <p>Projet personnel : un chargeur de PE écrit à la main, pour comprendre ce que fait Windows.</p>
+      </div>
+      <ol class="trail">
+        <li><span class="measured">ELF → PE</span><span>Mon propre convertisseur</span></li>
+        <li><span class="measured">.text .data .rdata</span><span>Sections copiées en mémoire</span></li>
+        <li><span class="measured">IAT</span><span>Imports résolus un par un</span></li>
+        <li><span class="measured">.reloc</span><span>Relocations appliquées</span></li>
+        <li><span class="measured">TLS</span><span>Callbacks, puis le point d’entrée</span></li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="container close" aria-labelledby="close-title">
+  <h2 id="close-title">Un stage de 15 semaines, dès le 1er février.</h2>
+  <ul class="close__links">
+    <li><a class="link" href="mailto:63860@etu.he2b.be">63860@etu.he2b.be</a></li>
+    <li><a class="link" href="https://github.com/Teach1070">github.com/Teach1070</a></li>
+  </ul>
+  <p class="signoff">Adem Mejri, Anderlecht, <time datetime="2026-12">décembre 2026</time></p>
+</footer>
+
+</body>
+</html>
