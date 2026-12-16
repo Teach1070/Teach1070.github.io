@@ -64,7 +64,7 @@
       <a class="index__row" role="row" href="#bas-niveau">
         <span role="cell" class="index__name">Driver UEFI runtime</span><span role="cell">Personnel</span><span role="cell" class="measured">C, C++, asm x64</span>
       </a>
-      <a class="index__row" role="row" href="https://github.com/Teach1070">
+      <a class="index__row" role="row" href="#mediqr">
         <span role="cell" class="index__name">MediQR</span><span role="cell">École, en équipe</span><span role="cell" class="measured">Java, JavaFX, JDBC, SQLite</span>
       </a>
       <a class="index__row" role="row" href="https://github.com/Teach1070">
@@ -93,6 +93,27 @@
           <li><span>État de l’application</span><span class="measured">Pinia, Vue Router</span></li>
           <li><span>Données</span><span class="measured">Spring Data JPA, SQLite</span></li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="mediqr" class="container section" aria-labelledby="mediqr-title">
+    <div class="case case--rev">
+      <div class="panels case__panel">
+        <figure class="shot shot--app">
+          <img src="mediqr-medecin.png" width="888" height="625" alt="Espace médecin de MediQR : la liste des patients, avec les boutons prescription, journal d’audit et déconnexion" loading="lazy">
+        </figure>
+        <ul class="feat">
+          <li><span>QR unique par prescription</span><span class="measured">ZXing</span></li>
+          <li><span>Scan à la douchette</span><span class="measured">D5100Y 2D</span></li>
+          <li><span>Alertes pharmacien</span><span class="measured">5 cas</span></li>
+          <li><span>Journal d’audit</span><span class="measured">SQLite</span></li>
+        </ul>
+      </div>
+      <div class="case__text">
+        <h2 id="mediqr-title">MediQR, des ordonnances à scanner.</h2>
+        <p>Application Java de gestion d’ordonnances (MVC). Chaque ordonnance porte un QR code : au scan, l’appli la retrouve et vérifie sa validité.</p>
+        <p>Côté pharmacien, des alertes signalent les ordonnances expirées, dispensées ou refusées, et chaque décision est journalisée.</p>
       </div>
     </div>
   </section>

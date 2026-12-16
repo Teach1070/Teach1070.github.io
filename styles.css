@@ -65,6 +65,9 @@ a.index__row:hover { background: var(--color-paper-3); }
 .case__text p { color: var(--color-muted); }
 .shot { margin: 0; }
 .shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.shot--app { background: var(--color-paper-3); }
+.shot--app img { aspect-ratio: 888 / 625; object-fit: contain; }
+.case--rev { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 .feat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
 .feat li { display: grid; gap: var(--space-3xs); padding: var(--space-md) var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
 .feat li:nth-child(odd) { border-right: var(--rule-hair) solid var(--color-rule); }
