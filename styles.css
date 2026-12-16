@@ -117,3 +117,13 @@ html:not(.js) .slides .frame > img:not(.is-active), html:not(.js) .dots { displa
 .dots button[aria-current] { background: var(--color-accent); transform: scale(1.2); }
 .dots button:disabled { opacity: 0.55; cursor: not-allowed; }
 .dots button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+/* zoom: the frame opens its current capture in a dialog */
+.zoom { position: absolute; inset: 0; z-index: 1; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+.zoom:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.lightbox { width: fit-content; max-width: 94vw; max-height: 94vh; padding: 0; border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-card); background: var(--color-paper-2); color: var(--color-ink); overflow: hidden; }
+.lightbox::backdrop { background: color-mix(in oklab, var(--color-paper-3) 88%, transparent); }
+.lightbox__bar { display: flex; justify-content: flex-end; padding: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.lightbox img { display: block; width: auto; max-width: min(1400px, 94vw); height: auto; max-height: calc(94vh - 60px); object-fit: contain; background: var(--color-paper-3); cursor: zoom-out; }
+.lightbox[open] { animation: lightbox-in var(--dur-short) var(--ease-out); }
+@keyframes lightbox-in { from { opacity: 0; } to { opacity: 1; } }

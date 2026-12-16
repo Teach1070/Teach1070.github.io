@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
 
@@ -90,6 +90,7 @@
             <img src="esiparcs-attractions.jpg" width="1440" height="900" alt="Page Attractions : filtres par taille, âge et santé, et cartes avec temps d’attente" loading="lazy">
             <img src="esiparcs-events.jpg" width="1440" height="900" alt="Calendrier des événements de décembre 2026" loading="lazy">
             <img src="esiparcs-restaurants.jpg" width="1440" height="900" alt="Page Restaurants avec temps d’attente et horaires" loading="lazy">
+            <button type="button" class="zoom" aria-label="Agrandir la capture"></button>
           </div>
           <div class="dots" role="group" aria-label="Choisir une capture">
             <button type="button" aria-label="Accueil" aria-current="true"></button>
@@ -116,6 +117,7 @@
             <img class="is-active" src="mediqr-pharmacien.png" width="893" height="670" alt="Espace pharmacien de MediQR : une ordonnance scannée par QR code, avec le patient, le médecin et les médicaments">
             <img src="mediqr-medecin.png" width="793" height="595" alt="Espace médecin de MediQR : la liste des patients, avec les boutons prescription et journal d’audit" loading="lazy">
             <img src="mediqr-details.png" width="1009" height="757" alt="Détails d’une prescription dans MediQR : patient, médecin, dates et médicaments prescrits" loading="lazy">
+            <button type="button" class="zoom" aria-label="Agrandir la capture"></button>
           </div>
           <div class="dots" role="group" aria-label="Choisir une capture">
             <button type="button" aria-label="Espace pharmacien" aria-current="true"></button>
@@ -165,8 +167,15 @@
   <p class="signoff">Mejri Adem, Anderlecht, <time datetime="2026-12">décembre 2026</time></p>
 </footer>
 
+<dialog class="lightbox" aria-label="Capture en grand">
+  <div class="lightbox__bar"><button type="button" class="btn btn--sm" data-close>Fermer</button></div>
+</dialog>
+
 <script>
 document.documentElement.classList.add('js');
+const box = document.querySelector('.lightbox'), boxImg = new Image(); box.append(boxImg);
+box.querySelector('[data-close]').addEventListener('click', () => box.close());
+box.addEventListener('click', (e) => { if (e.target === box || e.target === boxImg) box.close(); });
 document.querySelectorAll('[data-slides]').forEach((root) => {
   const imgs = [...root.querySelectorAll('.frame > img')], dots = [...root.querySelectorAll('.dots button')];
   let i = 0, timer = null;
@@ -179,6 +188,10 @@ document.querySelectorAll('[data-slides]').forEach((root) => {
   dots.forEach((d, k) => d.addEventListener('click', () => { show(k); restart(); }));
   root.addEventListener('mouseenter', stop); root.addEventListener('mouseleave', restart);
   root.addEventListener('focusin', stop); root.addEventListener('focusout', restart);
+  root.querySelector('.zoom').addEventListener('click', () => {
+    stop(); boxImg.src = imgs[i].src; boxImg.alt = imgs[i].alt; box.showModal();
+    box.addEventListener('close', restart, { once: true });
+  });
   restart();
 });
 </script>
